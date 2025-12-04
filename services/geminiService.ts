@@ -1,8 +1,30 @@
 import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
 import { TOOLS } from '../constants';
 
-const apiKey = process.env.API_KEY || '';
-const ai = new GoogleGenAI({ apiKey });
+// Safe access to process.env for browser environments without build steps
+const getApiKey = () => {
+  try {
+    // Check if process is defined (Node/Bundler) and has the key
+    if (typeof process !== 'undefined' && process.env?.API_KEY) {
+      return process.env.API_KEY;
+    }
+  } catch (e) {
+    // Ignore errors in strict browser environments
+  }
+  return '';
+};
+
+const apiKey = getApiKey();
+let ai: GoogleGenAI | null = null;
+
+// Only initialize the client if we have a key
+if (apiKey) {
+  try {
+    ai = new GoogleGenAI({ apiKey });
+  } catch (e) {
+    console.warn("NexusAI: Failed to initialize Google GenAI client.", e);
+  }
+}
 
 const toolsContext = TOOLS.map(t => `${t.name} (${t.category}): ${t.description}`).join('\n');
 
@@ -21,8 +43,9 @@ Rules:
 `;
 
 export const streamToolRecommendation = async function* (userPrompt: string) {
-  if (!apiKey) {
-    yield "API Key not found. Please configure the environment variable.";
+  // Graceful fallback if no API key is present
+  if (!ai) {
+    yield "I am currently in **Offline Mode**.\n\nThe tool directory works perfectly, but I need a Google Gemini API Key to give recommendations.\n\nTo enable me:\n1. Get a key from aistudio.google.com\n2. Add it to `services/geminiService.ts`";
     return;
   }
 
@@ -43,6 +66,6 @@ export const streamToolRecommendation = async function* (userPrompt: string) {
     }
   } catch (error) {
     console.error("Gemini API Error:", error);
-    yield "Sorry, I encountered an error while thinking. Please try again later.";
+    yield "Sorry, I encountered a connection error. Please check your internet connection or API key.";
   }
 };

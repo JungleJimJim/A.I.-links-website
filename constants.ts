@@ -234,5 +234,14 @@ export const TOOLS: Tool[] = [
     url: 'https://www.anthropic.com/claude',
     imageUrl: 'https://picsum.photos/400/250?random=12',
     tags: ['Writing', 'Context', 'Safe']
+  },
+  {
+    id: 'ai-4',
+    name: 'Deepseek',
+    description: 'An advanced open-source mixture-of-experts model excelling in coding and mathematical reasoning.',
+    category: Category.AI,
+    url: 'https://chat.deepseek.com/',
+    imageUrl: 'https://picsum.photos/400/250?random=23',
+    tags: ['Open Source', 'Coding', 'Reasoning']
   }
 ];

@@ -23,8 +23,7 @@ const App: React.FC = () => {
     return TOOLS.filter(tool => {
       const matchesCategory = activeCategory === Category.ALL || tool.category === activeCategory;
       const matchesSearch = tool.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                            tool.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                            tool.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+                            tool.description.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     }).sort((a, b) => a.name.localeCompare(b.name));
   }, [activeCategory, searchQuery]);
@@ -50,7 +49,7 @@ const App: React.FC = () => {
           </div>
 
           <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
-            A hand-picked collection of the most powerful AI tools for 3D modeling, image synthesis, video production, sound generation, and general intelligence.
+            The most powerful AI tools for 3D modeling, image synthesis, video production, sound generation, and general intelligence.
           </p>
 
           {/* Search Bar */}
@@ -60,7 +59,7 @@ const App: React.FC = () => {
               <Search className="ml-4 text-slate-500" size={20} />
               <input 
                 type="text" 
-                placeholder="Search for tools, tags, or features..." 
+                placeholder="Search for tools or features..." 
                 className="w-full bg-transparent border-none focus:ring-0 text-slate-200 placeholder:text-slate-500 py-4 px-4"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

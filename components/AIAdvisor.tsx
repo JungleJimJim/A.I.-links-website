@@ -88,7 +88,7 @@ export const AIAdvisor: React.FC = () => {
         <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-dark-900/50">
             {messages.map((msg, idx) => (
                 <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                    <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                         msg.role === 'user' 
                         ? 'bg-primary text-white rounded-br-none' 
                         : 'bg-dark-700 text-slate-200 rounded-bl-none border border-dark-600'

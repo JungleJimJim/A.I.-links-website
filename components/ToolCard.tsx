@@ -53,15 +53,6 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
         {tool.description}
       </p>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {tool.tags.map((tag, idx) => (
-          <span key={idx} className="text-[11px] font-medium text-slate-500 bg-dark-900/80 border border-dark-700/50 px-2.5 py-1 rounded-md">
-            {tag}
-          </span>
-        ))}
-      </div>
-
       {/* Action */}
       <a 
         href={tool.url} 
