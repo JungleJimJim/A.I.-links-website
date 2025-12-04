@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusAI Directory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                DEFAULT: '#6366f1',
+                hover: '#4f46e5',
+              },
+              dark: {
+                900: '#0f172a',
+                800: '#1e293b',
+                700: '#334155',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1e293b; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #475569; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #64748b; 
+      }
+
+      /* 3D Motion Graphic Styles */
+      .atom-scene {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        perspective: 1000px;
+        margin: 0 auto;
+        transform-style: preserve-3d;
+      }
+      
+      .atom-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        transform-style: preserve-3d;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.1);
+      }
+
+      .ring-1 {
+        width: 100%;
+        height: 100%;
+        margin: -50% 0 0 -50%;
+        border-top-color: #6366f1; /* Indigo */
+        border-bottom-color: rgba(99, 102, 241, 0.3);
+        animation: rotate1 8s linear infinite;
+      }
+
+      .ring-2 {
+        width: 80%;
+        height: 80%;
+        margin: -40% 0 0 -40%;
+        border-right-color: #06b6d4; /* Cyan */
+        border-left-color: rgba(6, 182, 212, 0.3);
+        animation: rotate2 12s linear infinite;
+      }
+
+      .ring-3 {
+        width: 60%;
+        height: 60%;
+        margin: -30% 0 0 -30%;
+        border-top-color: #a855f7; /* Purple */
+        border-bottom-color: rgba(168, 85, 247, 0.3);
+        animation: rotate3 6s linear infinite;
+      }
+
+      .atom-core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 15%;
+        height: 15%;
+        margin: -7.5% 0 0 -7.5%;
+        background: radial-gradient(circle at 30% 30%, #ffffff, #6366f1);
+        border-radius: 50%;
+        box-shadow: 0 0 40px #6366f1, 0 0 10px #ffffff;
+        animation: pulse 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes rotate1 {
+        0% { transform: rotateX(60deg) rotateY(0deg) rotateZ(0deg); }
+        100% { transform: rotateX(60deg) rotateY(360deg) rotateZ(360deg); }
+      }
+
+      @keyframes rotate2 {
+        0% { transform: rotateX(120deg) rotateY(0deg) rotateZ(45deg); }
+        100% { transform: rotateX(120deg) rotateY(360deg) rotateZ(45deg); }
+      }
+
+      @keyframes rotate3 {
+        0% { transform: rotateX(-45deg) rotateY(60deg) rotateZ(0deg); }
+        100% { transform: rotateX(-45deg) rotateY(60deg) rotateZ(360deg); }
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 20px #6366f1; }
+        100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 50px #6366f1, 0 0 20px #06b6d4; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.31.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
